@@ -20,7 +20,7 @@ Keeps a car dealership's inventory listed on a salesperson's Facebook Marketplac
 FBS&P (post), Piccolo (daily check: prices, sold, new cars, 30-day relists, updates all files), Goku (2-hour marathon), Vegeta (clicks review, then improves the rules).
 
 ## Updating
-Download the latest version, paste the new `FBSP.md` into Claude, and say **update FBSP**. Your personal answers, command names, groups and tracker are kept.
+Just tell Claude **update FBSP**. It checks this repo for a newer version, shows what changed, backs up your files, and updates only what's new. Your answers, command names, groups and tracker are kept. (No re-download needed. If Claude can't reach GitHub, download the ZIP and paste the new `FBSP.md`, or run `git pull`.)
 
 ## Safety
 Claude never enters passwords, never creates ads, never posts duplicates, and stops on any Facebook warning. Only list inventory you are authorized to list. Facebook's rules can change; you use this at your own risk.

@@ -1,4 +1,4 @@
-<!-- FBSP SYSTEM — MASTER FILE — VERSION 1.1.0 -->
+<!-- FBSP SYSTEM — MASTER FILE — VERSION 1.2.0 -->
 # FBSP — Facebook Selling & Posting System (Master File)
 
 **How to use:** paste this whole file into a new Claude chat (Claude with Chrome + a connected computer, ideally Claude Code / Cowork). Then type: **setup FBSP**.
@@ -279,8 +279,25 @@ Group checkbox positions are specific to each user's group memberships. During o
 
 ---
 
-## 9. UPDATING THIS SYSTEM
-This system is distributed from a public Git repository. To update: download the newest repo (or `git pull`), open the new `FBSP.md`, and paste it into Claude with the message **"update FBSP"**. Claude must then: compare the new version number with the user's saved one; read `CHANGELOG.md`; apply new rules/scripts; **keep the user's personal answers (`config.json`, their command names, their groups, their tracker)**; show a short list of what changed; and ask before changing any rule the user customized.
+## 9. UPDATING THIS SYSTEM (no re-download needed)
+
+Repo (public): https://github.com/lego-lmao/FB-SP  — raw files: `https://raw.githubusercontent.com/lego-lmao/FB-SP/main/<path>`
+
+**When the user says "update FBSP" (or "check for FBSP updates"), Claude does this itself, from the chat:**
+1. Read the user's installed version (the `VERSION` line in their `FBSP_<name>.md` header or `config.json`).
+2. Fetch the latest `VERSION` and `CHANGELOG.md` from the repo (WebFetch the raw URLs; if blocked, use `git` in Claude's workspace; if still blocked, tell the user and fall back to the manual way below).
+3. If the version is the same: say "You're up to date" and stop.
+4. If newer: show the user a short list of what changed (from the changelog) and ask to proceed.
+5. Fetch only what is new or changed: `FBSP.md`, `scripts/*`, `templates/*`, `config.example.json`. Back up their current files into `backups/` first (dated).
+6. Merge, never overwrite: keep their `config.json` (add any NEW keys from `config.example.json` with defaults and ask about them), their command names, their groups, locations, tracker, logs and anything they customized. Re-apply their name/phone/dealer lines to the new master file. Ask before changing a rule they customized.
+7. Update the version number, re-create their daily scheduled task prompt if `templates/piccolo_task_prompt.md` changed (ask first), and tell them what was updated.
+8. Never run an updated script that changes Facebook or the tracker until the user approves the change list.
+
+**Automatic update check (optional):** the daily `CMD_CHECK` may, at the start of each run, fetch the repo's `VERSION`; if it is newer, it adds one line to its report ("FBSP update available: x.y.z — say 'update FBSP'") and does NOT update by itself.
+
+**Manual fallback (if Claude can't reach GitHub):** download the repo ZIP (green Code button), paste the new `FBSP.md`, say "update FBSP". Or, if they cloned it with git: `git pull`.
+
+**Publishing an update (for the owner):** edit files in the repo, bump `VERSION`, add a `CHANGELOG.md` entry, commit and push to `main`. Users get it the next time they say "update FBSP". Never put personal data (phone numbers, trackers, photos, `config.json`) in the repo.
 
 ---
 

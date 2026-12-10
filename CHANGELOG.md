@@ -8,3 +8,6 @@
 ## 1.1.0 — Dec 10, 2026
 - Added the missing front half of the pipeline: inventory crawler, page downloader, price/photo extractor, site-vs-tracker comparer, Facebook Selling-page scanner, and the Facebook form helpers (fill, next, tick groups, publish).
 - Added the A-to-Z pipeline table (Section 2A), conservative volume defaults for new users, group exclusions, duplicate-posting rule, rate-limit handling, "Listed to" group check, 3-day proof rule, original folder-per-car layout.
+
+## 1.2.0 — Dec 10, 2026
+- "update FBSP" now pulls the latest version straight from this repo (no re-download): checks VERSION, shows the changelog, fetches only changed files, backs up, and merges without touching the user's config, command names, groups or tracker. Optional daily update notice.
