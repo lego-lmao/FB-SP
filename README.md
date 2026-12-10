@@ -9,6 +9,9 @@ Keeps a car dealership's inventory listed on a salesperson's Facebook Marketplac
 4. Type: **setup FBSP**
 5. Claude interviews you (your name, phone/extension, dealership, website, groups, command names, schedule) and builds YOUR personal copy. Nothing is posted during setup.
 
+## The workflow
+![FBSP workflow](docs/workflow.png)
+
 ## What's in here
 - `FBSP.md` — the master file (rules + onboarding + procedures)
 - `config.example.json` — what your answers look like once saved

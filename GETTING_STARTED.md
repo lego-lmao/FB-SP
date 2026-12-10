@@ -5,6 +5,12 @@
 ## What it is
 FBSP is a Claude-powered system for car salespeople. It keeps your dealership's inventory listed on your own Facebook Marketplace and shared into Facebook groups. Every day it checks the dealership website for price changes, sold cars and new arrivals, and relists anything that has been up more than 30 days. Everything is logged in a tracker file. You answer a few setup questions and it builds a personal copy with your name, phone number and dealership.
 
+## How it works
+
+![FBSP workflow](docs/workflow.png)
+
+Steps 5–8 run by themselves every morning at 8:30. After each car, step 14 sends you back to step 9 for the next one. Step 15 (Vegeta) improves the rules from your results.
+
 ## Set it up (no Claude experience needed)
 
 1. **Get Claude.** Go to claude.ai and make an account. You need a paid plan to use the computer features ($20/mo — one sale can bring $200, so it pays for itself 10x).
