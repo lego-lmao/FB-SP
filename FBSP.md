@@ -258,6 +258,9 @@ Scheduled-task prompt (use this as the task's prompt, filled with the user's val
 
 ---
 
+## 7B. STATS DASHBOARD (command: "dashboard")
+When the user says "dashboard", run `python scripts/build_dashboard.py <tracker> --site-total <cars on website> --live <active on Selling page> --out dashboard.html` (add `--clicks clicks.csv` if they have click numbers), then open or send them dashboard.html. It shows totals, posted vs issues per day, website vs live coverage and clicks. Count website cars from the latest scrape and live cars from the Selling page; never invent numbers. Offer to rebuild it at the end of each Piccolo run.
+
 ## 8. TECHNICAL REFERENCE
 
 ### 8.1 Facebook behaviors observed

@@ -11,3 +11,6 @@
 
 ## 1.2.0 — Dec 10, 2026
 - "update FBSP" now pulls the latest version straight from this repo (no re-download): checks VERSION, shows the changelog, fetches only changed files, backs up, and merges without touching the user's config, command names, groups or tracker. Optional daily update notice.
+
+## 1.3.0 — Dec 10, 2026
+- Added the stats dashboard: `scripts/build_dashboard.py` builds a single local HTML page from your tracker (totals, posted vs issues per day, website vs live coverage, optional clicks). "dashboard" is now a Piccolo step you can ask for. Nothing is uploaded.
