@@ -16,10 +16,16 @@ def cat(s):
     if 'sold' in s: return 'sold'
     if 'price fixed' in s and 'files only' not in s: return 'price'
     if 'hold' in s: return 'held'
+import datetime
+def day(d):  # tracker dates may be 2026-12-10, 12/10/2026 or 12/10/26 -> 2026-12-10 so days sort correctly
+    for f in ('%Y-%m-%d', '%m/%d/%Y', '%m/%d/%y'):
+        try: return datetime.datetime.strptime(d.strip()[:10], f).strftime('%Y-%m-%d')
+        except ValueError: pass
+    return d.strip()[:10]
 daily = collections.defaultdict(collections.Counter)
 for r in rows:
     c = cat(r['Status'])
-    if c: daily[r['Date'][:10]][c] += 1
+    if c: daily[day(r['Date'])][c] += 1
 days = sorted(daily)
 tot = collections.Counter()
 for d in days: tot.update(daily[d])

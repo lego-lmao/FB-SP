@@ -1,4 +1,4 @@
-<!-- FBSP SYSTEM — MASTER FILE — VERSION 1.2.0 -->
+<!-- FBSP SYSTEM — MASTER FILE — VERSION 1.4.0 -->
 # FBSP — Facebook Selling & Posting System (Master File)
 
 **How to use:** paste this whole file into a new Claude chat (Claude with Chrome + a connected computer, ideally Claude Code / Cowork). Then type: **setup FBSP**.
@@ -41,7 +41,7 @@ Ask: **"Do you want to keep these command names or rename them?"** Store the fin
 ### 1.2 Questions to ask (store every answer)
 **About you**
 - Your name (how it appears on Facebook and in listings) → `{{USER_NAME}}`
-- Phone and extension for the listing contact line (e.g., 555-123-4567 ext 105) → `{{PHONE}}` — write it in plain digits, no emoji digits.
+- Phone and extension for the listing contact line (e.g., 555-123-4567 ext 100) → `{{PHONE}}` — write it in plain digits, no emoji digits.
 - Preferred contact line wording (default: "Message me here, or call/text {{PHONE}}.")
 - Timezone → `{{TIMEZONE}}`
 - Anything that helps you work with them (e.g., short/scannable messages, ADHD-friendly) → `{{WORKSTYLE}}`
@@ -88,7 +88,7 @@ FBSP_<USER_NAME>/                  <- their system folder
   LISTING_TRACKER.csv              <- source of truth; header row from templates/LISTING_TRACKER_header.csv
   PICCOLO_LOG.md                   <- one dated line per daily check
   WALKAROUND_LIST.csv              <- optional video checklist (Stock, Vehicle, Walkaround done?)
-  scripts/                         <- build_assets.py, build_spec.py, add_tracker_row.py, fb_delete_helper.js
+  scripts/                         <- every file in the repo's scripts/ folder (crawler, downloader, extractor, comparer, builders, tracker, dashboard, Chrome helpers)
   templates/                       <- listing_template.txt, piccolo_task_prompt.md, LISTING_TRACKER_header.csv
   work/
     vdp/                           <- saved dealership car pages, one per stock (<stock>.html)
@@ -99,9 +99,11 @@ FBSP_<USER_NAME>/                  <- their system folder
   backups/                         <- dated copies of the tracker (made before every Piccolo edit)
 ```
 
-- Write `scripts/` (the whole pipeline: crawler, downloader, extractor, comparer, builders, Chrome helpers) and `templates/` from the files in the repo (they are part of this package; if only `FBSP.md` was pasted, regenerate them from Sections 4, 5 and 8 and the repo README, and tell the user).
+- Fill `scripts/` and `templates/` with the repo's own files. If the user unzipped the repo, copy them from there. If only `FBSP.md` was pasted, download each file from the raw GitHub URLs in Section 9 (scripts: scrape_inventory.py, fetch_vdps.py, extract_prices.py, compare.py, build_assets.py, build_spec.py, add_tracker_row.py, build_dashboard.py, fb_helpers.js, fb_selling_scan.js, fb_delete_helper.js; templates: listing_template.txt, piccolo_task_prompt.md, LISTING_TRACKER_header.csv). Do not rewrite them from memory; if GitHub can't be reached, ask the user to download the ZIP.
+- Write `config.json` from `config.example.json` with their answers, including `"fbsp_version"` (the VERSION in this file's header) so "update FBSP" can tell what they have.
+- Create `LISTING_TRACKER.csv` by copying `templates/LISTING_TRACKER_header.csv` (header only).
 - Set `tracker_path`, `work_dir` and `vdp_dir` in `config.json` to the folder they chose (absolute paths for their OS; Windows uses backslashes).
-- Python: check that Python 3 is available on the machine (or in Claude's workspace). If scripts must run on their PC and Python is missing, say so and run them in Claude's workspace instead (files are staged through the folder).
+- Python: check that Python 3 is available on the machine (or in Claude's workspace). On Windows the command is usually `python` or `py`, not `python3`; use whichever works everywhere this file says `python3`. If scripts must run on their PC and Python is missing, say so and run them in Claude's workspace instead (files are staged through the folder).
 - Show them the finished folder tree in chat and confirm it exists by listing it.
 - Tracker safety: before any later edit, copy `LISTING_TRACKER.csv` into `backups/` with the date in the name; never overwrite a tracker that changed since you last read it.
 
@@ -132,13 +134,13 @@ Nothing here is optional. Paths come from `config.json`. Run scripts from the sy
 | B | **List the inventory** | `python3 scripts/scrape_inventory.py` pages through `inventory_url` (`?start=0,24,48,...`, 24 cars per page) and writes `work/site_inventory.json` {stock: link, vin, make, model}. The site rate-limits ("Too many requests"): the script retries up to 5 times with a pause, and waits ~2-3 s between pages. If pagination misses cars near the end, query by make (`?make=Subaru`) and merge. If the site is not a dealer.com-style site, inspect the page source and adapt the regex, or use the dealer's CSV/vAuto feed. |
 | C | **Download every car page** | `python3 scripts/fetch_vdps.py` saves each car's page to `work/vdp/<stock>.html` (skips ones already saved; `--refresh` re-downloads; pass stock numbers to fetch only those). |
 | D | **Extract prices/photos** | `python3 scripts/extract_prices.py` reads each saved page (structured data + photo gallery) into `work/prices.json` {stock: [price, photoCount, mileage, VIN]}. This is the "site snapshot". |
-| E | **Compare** | `python3 scripts/compare.py [fb_scan.json]` compares site vs `LISTING_TRACKER.csv` (and the Facebook scan if given) and prints: NEW cars, HOLD (too few photos), SOLD/removed, 30+ day relists, listings reaching 30 days soon. Price changes = site price differs from the price posted on Facebook. |
+| E | **Compare** | `python3 scripts/compare.py [fb_scan.json]` compares site vs `LISTING_TRACKER.csv` (and the Facebook scan if given) and prints: NEW cars, HOLD (with the reason: no price or too few photos), PRICE CHANGES (site price vs the "posted $..." price in the tracker Notes), SOLD/removed, 30+ day relists, listings reaching 30 days soon, and any car page it could not read. Also check Facebook prices from the scan (step F). |
 | F | **Scan Facebook** | Open `facebook.com/marketplace/you/selling` in Chrome, run `scripts/fb_selling_scan.js` (scrolls the virtualized list and collects title, price, Active/Sold, listed date, clicks). Rejected rows have no "Active" status; check them by eye. To see which groups a post went to, open the listing and read the "Listed to" dialog (Facebook's header count can undercount the groups listed). |
 | G | **Build each car's assets** | `python3 scripts/build_assets.py <stock>` (description + up to 20 photos) then `python3 scripts/build_spec.py <stock>` (form spec JSON). Photos: pick ~20 that show the whole car (exterior all angles, interior, dash, engine, details); drop junk (logos, banners, duplicates); hold cars with fewer than the minimum. |
 | H | **Delete old/relist** | On the Selling page use `scripts/fb_delete_helper.js` (`await window.__del('<title prefix>', <price>)`) which verifies title and price before deleting. |
 | I | **Post** | Load `scripts/fb_helpers.js` in the poster tab (store in `window.name`; re-inject with `eval(window.name);` as the first statement). Upload photos (find "photo file input" then the file-upload tool). `await __fillall(spec)`, set Location, `await __next()`, `await __tick(SET, expectedCount)`, `await __pub()`. |
 | J | **Verify** | Selling page: listing must read Active. Rejections appear 2-12 minutes later. |
-| K | **Log** | `python3 scripts/add_tracker_row.py STOCK VEHICLE STATUS DATE GROUPS NOTES` (append only, CRLF, all fields quoted). Back up the tracker first. Fresh-stage the file before appending and write it back only if it has not changed since you read it. |
+| K | **Log** | `python3 scripts/add_tracker_row.py STOCK "VEHICLE" STATUS YYYY-MM-DD GROUPS "NOTES" --price PRICE` (append only, CRLF, all fields quoted; uses `tracker_path` from config.json and makes the day's backup in `backups/` first). Always pass `--price` with the price you posted: the daily check uses it to find price changes. Fresh-stage the file before appending and write it back only if it has not changed since you read it. |
 | L | **Wait, repeat** | 6-7 minutes between posts, one car at a time, alternating Set A/Set B. |
 | M | **Daily check** | The scheduled `CMD_CHECK` runs B-F, handles price changes/sold/new/30-day relists (G-L), updates every file, reports. |
 | N | **Review** | `CMD_REVIEW` compares clicks/day and improves the rules. |
@@ -212,7 +214,7 @@ Why you'll like it:
 ## 5. PROCEDURES
 
 ### 5.1 Build assets
-`python3 scripts/build_assets.py <stock>` (description + photos in `<work_dir>/ph/<stock>/01–20.jpg`) then `python3 scripts/build_spec.py <stock>` (form spec JSON). Save each car's site page in `<vdp_dir>/<stock>.html` first. Photos = the largest cluster of CDN image URLs on the page (gaps under 600 characters). Options come from the page's options list. Classic/vintage cars need hand-written descriptions and a mileage sanity check (site data is often wrong, e.g., "10 miles").
+`python3 scripts/build_assets.py <stock>` (description + photos in `<work_dir>/ph/<stock>/01–20.jpg`) then `python3 scripts/build_spec.py <stock>` (form spec JSON). Both print `HOLD <stock>: reason` for cars that can't be posted yet (no price, no mileage, too few photos) and skip them. `build_spec.py` reads body style, fuel and transmission (Manual/Automatic) from the site; if it prints `CHECK`, set that field by hand on the form. Save each car's site page in `<vdp_dir>/<stock>.html` first. Photos = the largest cluster of CDN image URLs on the page (gaps under 600 characters). Options come from the page's options list. Classic/vintage cars need hand-written descriptions and a mileage sanity check (site data is often wrong, e.g., "10 miles").
 
 ### 5.2 Post one car (FB S&P)
 1. If relisting: delete the old listing first (`scripts/fb_delete_helper.js` on the Selling page, verifies title and price before deleting).

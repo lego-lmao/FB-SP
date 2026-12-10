@@ -17,3 +17,10 @@
 
 ## 1.3.1 — Dec 10, 2026
 - Location field fallback steps when Facebook's suggestion dropdown does not appear, confirm the town in the preview before publishing, and a warning about stray clicks ticking excluded groups. Added the 10-15 cars/day pace for users with a clean history.
+
+## 1.4.0 — Dec 10, 2026
+- Setup fixes from an end-to-end test: added the missing tracker header template, setup now downloads the real scripts instead of rewriting them, saves your version in config.json, and notes `python` vs `python3` on Windows.
+- Listings are more accurate: body style (hatchback, wagon, minivan...), manual transmissions and hybrid/electric fuel now come from the site instead of defaulting to SUV/Automatic/Gasoline.
+- Cars with no price, no photos or prices written like "18,495" no longer vanish: they show as HOLD with the reason.
+- The daily check now finds price changes itself (site price vs the posted price in the tracker). `add_tracker_row.py` uses your config's tracker, backs it up first, and takes `--price`.
+- Dashboard sorts days correctly when tracker dates are in mixed formats.

@@ -4,3 +4,5 @@ work/
 *.jpg
 *.html
 FBSP_*.md
+__pycache__/
+*.pyc
