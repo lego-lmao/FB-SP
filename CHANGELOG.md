@@ -1,0 +1,6 @@
+# Changelog
+## 1.0.0 — Dec 10, 2026 (initial)
+- First public release of the FBSP system: onboarding ("setup FBSP"), clean listing template (no emoji phone, no color words, no signature), location rotation across MA/NH-style regions, 30-day max listing age with relist, daily check that updates prices and all files, Set A/B group alternation, scripts and tracker format.
+
+## 1.0.1 — Dec 10, 2026
+- Onboarding now checks the computer/Chrome connection first, then creates a full dedicated folder (tracker, config, scripts, templates, work/vdp/ph/desc, backups, logs, README_FIRST) with approved folder access, Python check, and tracker backups.
