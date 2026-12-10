@@ -2,7 +2,7 @@
 
 Keeps a car dealership's inventory listed on a salesperson's Facebook Marketplace and shared into Facebook groups, with a daily price/inventory check, a clean listing template, location rotation, and a tracker file. Runs through Claude (Chrome + a connected computer).
 
-## Get started (2 minutes)
+## Get started — see GETTING_STARTED.md for the full walkthrough (2 minutes)
 1. Download this repo (green **Code** button → Download ZIP, or `git clone`).
 2. Open a new Claude chat (Claude Code / Cowork with Claude in Chrome connected).
 3. Paste the whole contents of `FBSP.md`.
