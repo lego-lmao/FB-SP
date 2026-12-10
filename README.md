@@ -12,6 +12,8 @@ Keeps a car dealership's inventory listed on a salesperson's Facebook Marketplac
 ## The workflow
 ![FBSP workflow](docs/workflow.png)
 
+Detailed if/then flows: `docs/daily-check.png` and `docs/posting-loop.png` (also shown in GETTING_STARTED.md).
+
 ## What's in here
 - `FBSP.md` — the master file (rules + onboarding + procedures)
 - `config.example.json` — what your answers look like once saved

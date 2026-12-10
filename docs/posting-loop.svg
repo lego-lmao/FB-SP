@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="880" viewBox="0 0 680 880" font-family="Helvetica,Arial,sans-serif" role="img"><title>FBSP posting loop decision flow</title><desc>How one car is posted, checked and logged, then the loop repeats with the next car</desc>
+<defs><style>.th{font-size:14px;font-weight:500}.ts{font-size:12px;fill:#5F5E5A}.arr{stroke:#5F5E5A;stroke-width:1.5;fill:none}.c-gray rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray .th{fill:#444441}.c-gray .ts{fill:#5F5E5A}.c-teal rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal .th{fill:#085041}.c-teal .ts{fill:#0F6E56}.c-coral rect{fill:#FAECE7;stroke:#993C1D}.c-coral .th{fill:#712B13}.c-coral .ts{fill:#993C1D}</style><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="680" height="880" fill="#ffffff"/>
+<g class="c-teal"><rect x="30" y="3" width="12" height="12" rx="2" stroke-width="0.5"/></g>
+<text class="ts" x="48" y="13" text-anchor="start">Action</text>
+<g class="c-gray"><rect x="110" y="3" width="12" height="12" rx="2" stroke-width="0.5"/></g>
+<text class="ts" x="128" y="13" text-anchor="start">Question</text>
+<g class="c-coral"><rect x="205" y="3" width="12" height="12" rx="2" stroke-width="0.5"/></g>
+<text class="ts" x="223" y="13" text-anchor="start">Stop or needs you</text>
+<g class="c-coral"><rect x="420" y="800" width="200" height="56" rx="8" stroke-width="0.5"/><text class="th" x="520" y="817" text-anchor="middle" dominant-baseline="central">Any FB warning, any step</text><text class="ts" x="520" y="835" text-anchor="middle" dominant-baseline="central">Stop, log PAUSED, tell me</text></g>
+<g class="c-teal"><rect x="145" y="26" width="170" height="44" rx="8" stroke-width="0.5"/><text class="th" x="230" y="43" text-anchor="middle" dominant-baseline="central">Pick next car</text><text class="ts" x="230" y="61" text-anchor="middle" dominant-baseline="central">Exotics first</text></g>
+<line x1="230" y1="70" x2="230" y2="100" class="arr" marker-end="url(#arrow)"/>
+<g class="c-gray"><rect x="145" y="100" width="170" height="44" rx="8" stroke-width="0.5"/><text class="th" x="230" y="122" text-anchor="middle" dominant-baseline="central">Live on Facebook?</text></g>
+<line x1="315" y1="122" x2="418" y2="122" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="366" y="116" text-anchor="middle">Yes</text>
+<g class="c-coral"><rect x="420" y="100" width="200" height="44" rx="8" stroke-width="0.5"/><text class="th" x="520" y="117" text-anchor="middle" dominant-baseline="central">Skip</text><text class="ts" x="520" y="135" text-anchor="middle" dominant-baseline="central">No duplicates</text></g>
+<path d="M520 100 L520 48 L317 48" class="arr" fill="none" marker-end="url(#arrow)"/>
+<line x1="230" y1="144" x2="230" y2="176" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="238" y="164" text-anchor="start">No</text>
+<g class="c-teal"><rect x="145" y="176" width="170" height="44" rx="8" stroke-width="0.5"/><text class="th" x="230" y="193" text-anchor="middle" dominant-baseline="central">Build car</text><text class="ts" x="230" y="211" text-anchor="middle" dominant-baseline="central">20 photos + text</text></g>
+<line x1="230" y1="220" x2="230" y2="250" class="arr" marker-end="url(#arrow)"/>
+<g class="c-gray"><rect x="145" y="250" width="170" height="44" rx="8" stroke-width="0.5"/><text class="th" x="230" y="272" text-anchor="middle" dominant-baseline="central">Relisting?</text></g>
+<line x1="315" y1="272" x2="418" y2="272" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="366" y="266" text-anchor="middle">Yes</text>
+<g class="c-teal"><rect x="420" y="250" width="200" height="44" rx="8" stroke-width="0.5"/><text class="th" x="520" y="267" text-anchor="middle" dominant-baseline="central">Delete old</text><text class="ts" x="520" y="285" text-anchor="middle" dominant-baseline="central">Verify title + price</text></g>
+<line x1="230" y1="294" x2="230" y2="326" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="238" y="314" text-anchor="start">No</text>
+<g class="c-teal"><rect x="145" y="326" width="170" height="44" rx="8" stroke-width="0.5"/><text class="th" x="230" y="343" text-anchor="middle" dominant-baseline="central">Fill form</text><text class="ts" x="230" y="361" text-anchor="middle" dominant-baseline="central">Photos, new town</text></g>
+<path d="M520 294 L520 348 L317 348" class="arr" fill="none" marker-end="url(#arrow)"/>
+<line x1="230" y1="370" x2="230" y2="400" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal"><rect x="145" y="400" width="170" height="44" rx="8" stroke-width="0.5"/><text class="th" x="230" y="417" text-anchor="middle" dominant-baseline="central">Tick groups</text><text class="ts" x="230" y="435" text-anchor="middle" dominant-baseline="central">Alternate set A / B</text></g>
+<line x1="230" y1="444" x2="230" y2="474" class="arr" marker-end="url(#arrow)"/>
+<g class="c-teal"><rect x="145" y="474" width="170" height="44" rx="8" stroke-width="0.5"/><text class="th" x="230" y="491" text-anchor="middle" dominant-baseline="central">Publish</text><text class="ts" x="230" y="509" text-anchor="middle" dominant-baseline="central">Ignore ad page</text></g>
+<line x1="230" y1="518" x2="230" y2="548" class="arr" marker-end="url(#arrow)"/>
+<g class="c-gray"><rect x="145" y="548" width="170" height="44" rx="8" stroke-width="0.5"/><text class="th" x="230" y="570" text-anchor="middle" dominant-baseline="central">Active on Selling?</text></g>
+<line x1="315" y1="570" x2="418" y2="570" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="366" y="564" text-anchor="middle">No</text>
+<g class="c-coral"><rect x="420" y="548" width="200" height="44" rx="8" stroke-width="0.5"/><text class="th" x="520" y="565" text-anchor="middle" dominant-baseline="central">STOP</text><text class="ts" x="520" y="583" text-anchor="middle" dominant-baseline="central">Log REJECTED, tell me</text></g>
+<line x1="230" y1="592" x2="230" y2="624" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="238" y="612" text-anchor="start">Yes</text>
+<g class="c-teal"><rect x="145" y="624" width="170" height="44" rx="8" stroke-width="0.5"/><text class="th" x="230" y="646" text-anchor="middle" dominant-baseline="central">Log tracker row</text></g>
+<line x1="230" y1="668" x2="230" y2="698" class="arr" marker-end="url(#arrow)"/>
+<g class="c-gray"><rect x="145" y="698" width="170" height="44" rx="8" stroke-width="0.5"/><text class="th" x="230" y="720" text-anchor="middle" dominant-baseline="central">Daily cap reached?</text></g>
+<line x1="315" y1="720" x2="418" y2="720" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="366" y="714" text-anchor="middle">Yes</text>
+<g class="c-gray"><rect x="420" y="698" width="200" height="44" rx="8" stroke-width="0.5"/><text class="th" x="520" y="715" text-anchor="middle" dominant-baseline="central">Stop for today</text><text class="ts" x="520" y="733" text-anchor="middle" dominant-baseline="central">Resume tomorrow</text></g>
+<line x1="230" y1="742" x2="230" y2="774" class="arr" marker-end="url(#arrow)"/>
+<text class="ts" x="238" y="762" text-anchor="start">No</text>
+<g class="c-teal"><rect x="145" y="774" width="170" height="44" rx="8" stroke-width="0.5"/><text class="th" x="230" y="796" text-anchor="middle" dominant-baseline="central">Wait 6-7 minutes</text></g>
+<path d="M145 796 L62 796 L62 48 L143 48" class="arr" fill="none" marker-end="url(#arrow)"/>
+<text class="ts" x="72" y="430" text-anchor="start">Next car</text>
+</svg>

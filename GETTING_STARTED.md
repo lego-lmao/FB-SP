@@ -11,6 +11,16 @@ FBSP is a Claude-powered system for car salespeople. It keeps your dealership's 
 
 Steps 5–8 run by themselves every morning at 8:30. After each car, step 14 sends you back to step 9 for the next one. Step 15 (Vegeta) improves the rules from your results.
 
+### The daily check, every if/then
+
+![Daily check decision flow](docs/daily-check.png)
+
+### The posting loop, every if/then
+
+![Posting loop decision flow](docs/posting-loop.png)
+
+Anywhere in these flows, a Facebook warning, captcha or logout stops everything: Claude logs a PAUSED row and tells you. It never logs in for you.
+
 ## Set it up (no Claude experience needed)
 
 1. **Get Claude.** Go to claude.ai and make an account. You need a paid plan to use the computer features ($20/mo — one sale can bring $200, so it pays for itself 10x).
