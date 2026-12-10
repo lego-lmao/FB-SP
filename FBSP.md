@@ -1,4 +1,4 @@
-<!-- FBSP SYSTEM — MASTER FILE — VERSION 1.0.1 -->
+<!-- FBSP SYSTEM — MASTER FILE — VERSION 1.1.0 -->
 # FBSP — Facebook Selling & Posting System (Master File)
 
 **How to use:** paste this whole file into a new Claude chat (Claude with Chrome + a connected computer, ideally Claude Code / Cowork). Then type: **setup FBSP**.
@@ -53,6 +53,9 @@ Ask: **"Do you want to keep these command names or rename them?"** Store the fin
 - Do you have permission from your dealership to list its inventory on your own profile? (If no/unsure: tell them to get it first, then continue.)
 - Any stocks/prefixes that must NEVER be posted (the original system never posts stock numbers starting with "L") → `{{NEVER_POST_PREFIXES}}`
 - Minimum photos to post (default 8; hold below), target photos (default 20), cars with no price are held.
+- Inventory list URL (the used-inventory index page, e.g. `https://www.yourdealer.com/used-inventory/index.htm?start=`) → `inventory_url`. Test that paging works.
+- Daily cap and groups per car (defaults: 15 cars/day, ~10 groups; see Section 2A safety limits) → `daily_cap`, `groups_per_car`
+- Which groups to avoid (JDM, parts, yard-sale, roofing, real estate, small business, free stuff, dealer-banned groups).
 
 **About Facebook**
 - Which Facebook account lists the cars (personal profile Marketplace)? Is it logged in on Chrome?
@@ -96,7 +99,7 @@ FBSP_<USER_NAME>/                  <- their system folder
   backups/                         <- dated copies of the tracker (made before every Piccolo edit)
 ```
 
-- Write `scripts/` and `templates/` from the files in the repo (they are part of this package; if only `FBSP.md` was pasted, regenerate them from Sections 4, 5 and 8 and the repo README, and tell the user).
+- Write `scripts/` (the whole pipeline: crawler, downloader, extractor, comparer, builders, Chrome helpers) and `templates/` from the files in the repo (they are part of this package; if only `FBSP.md` was pasted, regenerate them from Sections 4, 5 and 8 and the repo README, and tell the user).
 - Set `tracker_path`, `work_dir` and `vdp_dir` in `config.json` to the folder they chose (absolute paths for their OS; Windows uses backslashes).
 - Python: check that Python 3 is available on the machine (or in Claude's workspace). If scripts must run on their PC and Python is missing, say so and run them in Claude's workspace instead (files are staged through the folder).
 - Show them the finished folder tree in chat and confirm it exists by listing it.
@@ -116,6 +119,44 @@ FBSP_<USER_NAME>/                  <- their system folder
 Inventory source (`{{SITE_URL}}`) → **build assets** (description + ~20 photos + form spec) → **post** one car at a time on Facebook Marketplace (personal profile) → **share to groups** (Set A / Set B) → **log** in the tracker → **review** clicks → **improve** rules. The tracker CSV is the source of truth: Stock, Vehicle, Status, Date, Groups, Notes (CRLF, all fields quoted).
 
 Statuses: Listed, Relisted, Sold, Held, PAUSED, REJECTED, Note.
+
+---
+
+## 2A. THE FULL PIPELINE, POINT A TO Z (every step, in order, with the script that does it)
+
+Nothing here is optional. Paths come from `config.json`. Run scripts from the system folder.
+
+| # | Step | How |
+|---|---|---|
+| A | **Setup/connect** | Onboarding (Section 1): computer linked, Chrome + Facebook logged in, folder created, `config.json` filled (including `inventory_url`). |
+| B | **List the inventory** | `python3 scripts/scrape_inventory.py` pages through `inventory_url` (`?start=0,24,48,...`, 24 cars per page) and writes `work/site_inventory.json` {stock: link, vin, make, model}. The site rate-limits ("Too many requests"): the script retries up to 5 times with a pause, and waits ~2-3 s between pages. If pagination misses cars near the end, query by make (`?make=Subaru`) and merge. If the site is not a dealer.com-style site, inspect the page source and adapt the regex, or use the dealer's CSV/vAuto feed. |
+| C | **Download every car page** | `python3 scripts/fetch_vdps.py` saves each car's page to `work/vdp/<stock>.html` (skips ones already saved; `--refresh` re-downloads; pass stock numbers to fetch only those). |
+| D | **Extract prices/photos** | `python3 scripts/extract_prices.py` reads each saved page (structured data + photo gallery) into `work/prices.json` {stock: [price, photoCount, mileage, VIN]}. This is the "site snapshot". |
+| E | **Compare** | `python3 scripts/compare.py [fb_scan.json]` compares site vs `LISTING_TRACKER.csv` (and the Facebook scan if given) and prints: NEW cars, HOLD (too few photos), SOLD/removed, 30+ day relists, listings reaching 30 days soon. Price changes = site price differs from the price posted on Facebook. |
+| F | **Scan Facebook** | Open `facebook.com/marketplace/you/selling` in Chrome, run `scripts/fb_selling_scan.js` (scrolls the virtualized list and collects title, price, Active/Sold, listed date, clicks). Rejected rows have no "Active" status; check them by eye. To see which groups a post went to, open the listing and read the "Listed to" dialog (Facebook's header count can undercount the groups listed). |
+| G | **Build each car's assets** | `python3 scripts/build_assets.py <stock>` (description + up to 20 photos) then `python3 scripts/build_spec.py <stock>` (form spec JSON). Photos: pick ~20 that show the whole car (exterior all angles, interior, dash, engine, details); drop junk (logos, banners, duplicates); hold cars with fewer than the minimum. |
+| H | **Delete old/relist** | On the Selling page use `scripts/fb_delete_helper.js` (`await window.__del('<title prefix>', <price>)`) which verifies title and price before deleting. |
+| I | **Post** | Load `scripts/fb_helpers.js` in the poster tab (store in `window.name`; re-inject with `eval(window.name);` as the first statement). Upload photos (find "photo file input" then the file-upload tool). `await __fillall(spec)`, set Location, `await __next()`, `await __tick(SET, expectedCount)`, `await __pub()`. |
+| J | **Verify** | Selling page: listing must read Active. Rejections appear 2-12 minutes later. |
+| K | **Log** | `python3 scripts/add_tracker_row.py STOCK VEHICLE STATUS DATE GROUPS NOTES` (append only, CRLF, all fields quoted). Back up the tracker first. Fresh-stage the file before appending and write it back only if it has not changed since you read it. |
+| L | **Wait, repeat** | 6-7 minutes between posts, one car at a time, alternating Set A/Set B. |
+| M | **Daily check** | The scheduled `CMD_CHECK` runs B-F, handles price changes/sold/new/30-day relists (G-L), updates every file, reports. |
+| N | **Review** | `CMD_REVIEW` compares clicks/day and improves the rules. |
+
+Original (older) folder-per-car layout, still supported if the user prefers it: one folder per car (`<Year Make Model - stock>`) containing `SPECS.txt`, `FACEBOOK_DESCRIPTION.txt` and the photos. Listed folders were renamed with an "L -" prefix; the tracker CSV (not the prefix) is the source of truth, and cars whose folder starts with "L" are never posted again.
+
+### Safety limits for NEW users (start conservative, raise only after clean weeks)
+- Facebook does not publish limits. The original system started at about 12-15 cars a day, 8-10 groups per car, spaced through the day, because 39 cars a day x 20 groups (~800 group posts a day) is the pattern Facebook flags. Later, with a clean history, it ran ~15-20 groups per car at one car every 6-7 minutes.
+- New users: default to at most 15 cars/day and about 10 groups per car; raise only after several weeks with no warnings. Ask the user for their own daily cap in onboarding and store it as `daily_cap`.
+- Stop for the day on any Facebook warning or verification prompt and tell the user.
+- Facebook once removed ~40 duplicate postings: never post a car that already has a live listing (check the Selling page and tracker first).
+- Keep the PC awake with sleep off and the desktop app open during posting hours.
+
+### Group exclusions (never post to these kinds of groups)
+JDM groups, parts groups, garage/yard-sale/trade-site groups, roofing, real-estate, small-business, free-stuff groups, and any group whose rules forbid dealers. Borderline groups (e.g., mixed "vehicles and parts" groups): ask the user. During onboarding, review each group name against this list before it goes into Set A or Set B.
+
+### Proving automation (if the user runs an unattended hourly poster)
+An unattended loop counts as proven only after 3 days with no manual rescue: new folder built on its own, ~20 photos, description and specs generated, car posted, tracker row added, cars under the photo minimum held. A failed run restarts the 3-day count. Log each run (`LOOP_PROOF_LOG.csv`). An hourly scheduled posting task (one car per run, capped per day) is optional and only after the user approves.
 
 ---
 

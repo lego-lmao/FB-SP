@@ -11,15 +11,42 @@
   "tracker_path": "LISTING_TRACKER.csv",
   "timezone": "America/New_York",
   "check_time": "8:30",
-  "command_names": {"post": "FBS&P", "check": "Piccolo", "marathon": "Goku", "review": "Vegeta"},
-  "never_post_prefixes": ["L"],
+  "command_names": {
+    "post": "FBS&P",
+    "check": "Piccolo",
+    "marathon": "Goku",
+    "review": "Vegeta"
+  },
+  "never_post_prefixes": [
+    "L"
+  ],
   "min_photos": 8,
   "target_photos": 20,
-  "post_gap_minutes": [6, 7],
+  "post_gap_minutes": [
+    6,
+    7
+  ],
   "standing_relist_ok": false,
   "set_a": [],
   "set_b": [],
-  "location_list": ["Town, ST", "Town, ST"],
+  "location_list": [
+    "Town, ST",
+    "Town, ST"
+  ],
   "priority_rule": "exotic/sports/classic first; mainstream fewer groups",
-  "page_name": ""
+  "page_name": "",
+  "inventory_url": "https://www.yourdealership.com/used-inventory/index.htm?start=",
+  "daily_cap": 15,
+  "groups_per_car": 10,
+  "expected_checkbox_count": 0,
+  "group_exclusion_keywords": [
+    "jdm",
+    "parts",
+    "yard sale",
+    "garage sale",
+    "roofing",
+    "real estate",
+    "small business",
+    "free"
+  ]
 }

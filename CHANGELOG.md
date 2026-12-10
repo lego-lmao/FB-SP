@@ -4,3 +4,7 @@
 
 ## 1.0.1 — Dec 10, 2026
 - Onboarding now checks the computer/Chrome connection first, then creates a full dedicated folder (tracker, config, scripts, templates, work/vdp/ph/desc, backups, logs, README_FIRST) with approved folder access, Python check, and tracker backups.
+
+## 1.1.0 — Dec 10, 2026
+- Added the missing front half of the pipeline: inventory crawler, page downloader, price/photo extractor, site-vs-tracker comparer, Facebook Selling-page scanner, and the Facebook form helpers (fill, next, tick groups, publish).
+- Added the A-to-Z pipeline table (Section 2A), conservative volume defaults for new users, group exclusions, duplicate-posting rule, rate-limit handling, "Listed to" group check, 3-day proof rule, original folder-per-car layout.

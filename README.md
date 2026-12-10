@@ -13,7 +13,7 @@ Keeps a car dealership's inventory listed on a salesperson's Facebook Marketplac
 - `FBSP.md` — the master file (rules + onboarding + procedures)
 - `config.example.json` — what your answers look like once saved
 - `templates/` — listing template, tracker header, daily-check task prompt
-- `scripts/` — build_assets.py, build_spec.py, add_tracker_row.py, fb_delete_helper.js
+- `scripts/` — the whole pipeline: scrape_inventory.py, fetch_vdps.py, extract_prices.py, compare.py, build_assets.py, build_spec.py, add_tracker_row.py, plus the Chrome helpers fb_helpers.js, fb_selling_scan.js, fb_delete_helper.js
 - `CHANGELOG.md`, `VERSION`
 
 ## Procedures (default names, renameable in setup)
