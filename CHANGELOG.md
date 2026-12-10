@@ -14,3 +14,6 @@
 
 ## 1.3.0 — Dec 10, 2026
 - Added the stats dashboard: `scripts/build_dashboard.py` builds a single local HTML page from your tracker (totals, posted vs issues per day, website vs live coverage, optional clicks). "dashboard" is now a Piccolo step you can ask for. Nothing is uploaded.
+
+## 1.3.1 — Dec 10, 2026
+- Location field fallback steps when Facebook's suggestion dropdown does not appear, confirm the town in the preview before publishing, and a warning about stray clicks ticking excluded groups. Added the 10-15 cars/day pace for users with a clean history.

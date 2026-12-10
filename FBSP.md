@@ -147,7 +147,7 @@ Original (older) folder-per-car layout, still supported if the user prefers it: 
 
 ### Safety limits for NEW users (start conservative, raise only after clean weeks)
 - Facebook does not publish limits. The original system started at about 12-15 cars a day, 8-10 groups per car, spaced through the day, because 39 cars a day x 20 groups (~800 group posts a day) is the pattern Facebook flags. Later, with a clean history, it ran ~15-20 groups per car at one car every 6-7 minutes.
-- New users: default to at most 15 cars/day and about 10 groups per car; raise only after several weeks with no warnings. Ask the user for their own daily cap in onboarding and store it as `daily_cap`.
+- New users: default to at most 15 cars/day and about 10 groups per car; raise only after several weeks with no warnings. Experienced users with a clean history can run 10-15 cars/day (the original system moved from 5-7 to 10-15 cars/day after about a month with no restrictions); always stop for the day on any warning. Ask the user for their own daily cap in onboarding and store it as `daily_cap`.
 - Stop for the day on any Facebook warning or verification prompt and tell the user.
 - Facebook once removed ~40 duplicate postings: never post a car that already has a live listing (check the Selling page and tracker first).
 - Keep the PC awake with sleep off and the desktop app open during posting hours.
@@ -204,6 +204,7 @@ Why you'll like it:
 - Up to 5 option bullets from the site's options list; drop junk like "Radio data system" and license-plate items.
 - Hook in the first two lines. Strong first photo, no text overlays on the lead photo.
 - Location field (form, not description): rotate through `{{LOCATION_LIST}}` — each new listing a different town. Type the town with ", ST", click the correct suggestion, wait for the green check. Stay within about an hour of the dealership; far locations can trigger Facebook flags.
+- If the location suggestion dropdown does not appear: (1) clear the box and retype the town, wait 3 seconds, then type ", ST"; (2) press ArrowDown then Enter; (3) try a different nearby town that has worked before; (4) if none works, stop and ask the user, or post at the default location and note it in the tracker. Before Publish, read the preview line "Listed ... in <town>" to confirm the town took. Never publish with an unconfirmed location, and never click on the page without a fresh screenshot: the form can advance to the next step (groups) while you work, and a stray click can tick the wrong group (roofing, real estate and other excluded groups).
 - Why this template: the original system's emoji-heavy template, color words and a signature were followed by "breaks our rules"/community-standards rejections; the clean template stayed Active.
 
 ---
